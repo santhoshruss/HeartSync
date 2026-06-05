@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Database Logs - HeartSync</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="particles-container">
+        <div class="particle" style="left: 20%; animation-duration: 9s; font-size: 20px;">✨</div>
+        <div class="particle" style="left: 80%; animation-duration: 11s; font-size: 15px;">❤️</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo-container"><a href="/">✨ HeartSync</a></div>
+        <div class="nav-links">
+            <a href="/">Analyzer</a>
+            <a href="/history">History</a>
+            <a href="/admin">Dashboard</a>
+            <a href="/logout" style="color: #ff2a7a; font-weight: 600;">Logout</a>
+            <button id="themeToggle" class="theme-toggle-btn">🌓</button>
+        </div>
+    </nav>
+
+    <div class="main-container" style="max-width: 1000px;">
+        <section class="hero-section" style="text-align: left; margin-bottom: 25px;">
+            <h1 style="font-size: 32px;">Chronological Relationship Ledger</h1>
+            <p>Review previously calculated compatibility vectors stored in local memory.</p>
+        </section>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Partner Alpha</th>
+                        <th>Partner Beta</th>
+                        <th>FLAMES Node</th>
+                        <th>Matrix Score</th>
+                        <th>Timestamp</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in records %}
+                    <tr>
+                        <td><strong>{{ row.name1 }}</strong><br><span style="color: var(--text-secondary); font-size: 12px;">{{ row.dob1 }}</span></td>
+                        <td><strong>{{ row.name2 }}</strong><br><span style="color: var(--text-secondary); font-size: 12px;">{{ row.dob2 }}</span></td>
+                        <td><span style="background: rgba(255, 42, 122, 0.1); padding: 6px 12px; border-radius: 8px; color: #ff2a7a; font-weight: 600;">{{ row.result }}</span></td>
+                        <td><strong style="color: #bd00ff; font-size: 18px;">{{ row.compatibility }}%</strong></td>
+                        <td style="color: var(--text-secondary); font-size: 13px;">{{ row.created_at }}</td>
+                        <td><a href="/download/{{ row.id }}" class="btn btn-primary" style="padding: 8px 16px; font-size: 12px; text-decoration: none;">PDF Export</a></td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 40px; color: var(--text-secondary);">No history nodes found in the database matrix.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

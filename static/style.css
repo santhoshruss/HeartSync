@@ -1,0 +1,620 @@
+/* ==========================================================================
+   1. GLOBAL VARIABLES & PREMIUM TYPOGRAPHY
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    /* Premium Romantic Dark Palette (Default) */
+    --bg-color-1: #1a0b2e;
+    --bg-color-2: #3a0d33;
+    --bg-color-3: #11051f;
+    
+    /* Gradients & Accents */
+    --primary-gradient: linear-gradient(135deg, #ff2a7a 0%, #bd00ff 100%);
+    --hover-gradient: linear-gradient(135deg, #ff5294 0%, #d433ff 100%);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
+    
+    /* Glows & Shadows */
+    --neon-glow: 0 0 20px rgba(255, 42, 122, 0.4), 0 0 40px rgba(189, 0, 255, 0.2);
+    --box-shadow-elegant: 0 15px 35px rgba(0, 0, 0, 0.3);
+    
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: #c2b6d0;
+    
+    /* Fonts */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* Luxury Light Mode / Soft Romantic Palette */
+[data-theme="light"] {
+    --bg-color-1: #fff0f5;
+    --bg-color-2: #ffe4e1;
+    --bg-color-3: #f8f0fc;
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-highlight: rgba(255, 42, 122, 0.2);
+    --text-primary: #2d123d;
+    --text-secondary: #6e567d;
+    --box-shadow-elegant: 0 15px 35px rgba(255, 182, 193, 0.3);
+    --neon-glow: 0 0 20px rgba(255, 42, 122, 0.2);
+}
+
+/* ==========================================================================
+   2. SYSTEM RESET & ANIMATED MESH BACKGROUND
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: linear-gradient(45deg, var(--bg-color-1), var(--bg-color-2), var(--bg-color-3));
+    background-size: 300% 300%;
+    animation: gradientFlow 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==========================================================================
+   3. PAGE LOADER & FLOATING PARTICLES
+   ========================================================================== */
+#page-loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg-color-1);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.heart-loader {
+    font-size: 50px;
+    animation: heartbeat 1.2s infinite;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* Floating Hearts Background Overlay */
+.particles-container {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    color: rgba(255, 42, 122, 0.15);
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-20vh) scale(1.2) rotate(360deg); opacity: 0; }
+}
+
+/* ==========================================================================
+   4. GLASSMORPHISM NAVBAR
+   ========================================================================== */
+.navbar {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 15px 30px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--box-shadow-elegant);
+    z-index: 10;
+}
+
+.logo-container a {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0; height: 2px;
+    bottom: -4px; left: 0;
+    background: var(--primary-gradient);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.theme-toggle-btn {
+    background: var(--glass-highlight);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.theme-toggle-btn:hover {
+    transform: rotate(45deg);
+    background: rgba(255, 42, 122, 0.2);
+}
+
+/* ==========================================================================
+   5. HERO & LUXURY CARDS
+   ========================================================================== */
+.main-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 50px;
+    box-shadow: var(--box-shadow-elegant);
+    position: relative;
+    z-index: 10;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero-section h1 {
+    font-family: var(--font-heading);
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.2;
+}
+
+.hero-section p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Input Card Styling with Hover Lifts */
+.input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.profile-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme="light"] .profile-card { background: rgba(255,255,255,0.4); }
+
+.profile-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: var(--primary-gradient);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.profile-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--neon-glow);
+    border-color: rgba(255, 42, 122, 0.3);
+}
+
+.profile-card:hover::before { opacity: 1; }
+
+.profile-card h3 {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Beautiful Input Fields */
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s;
+}
+
+[data-theme="light"] .form-group input { background: rgba(255, 255, 255, 0.7); }
+
+.form-group input:focus {
+    border-color: #ff2a7a;
+    box-shadow: inset 0 0 10px rgba(255, 42, 122, 0.1), 0 0 15px rgba(255, 42, 122, 0.3);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   6. PREMIUM BUTTONS WITH ANIMATED GLOW
+   ========================================================================== */
+.actions-wrapper {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 16px 24px;
+    border: none;
+    border-radius: 14px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    flex: 2;
+    background: var(--primary-gradient);
+    color: white;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--hover-gradient);
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--neon-glow);
+}
+
+.btn-primary:hover::before { opacity: 1; }
+
+.btn-secondary {
+    flex: 1;
+    background: var(--glass-highlight);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   7. RESULTS SECTION & CIRCULAR METRICS
+   ========================================================================== */
+.report-card {
+    margin-top: 50px;
+    padding-top: 40px;
+    border-top: 1px solid var(--glass-border);
+    animation: fadeIn 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.circle-progress-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.circular-chart {
+    width: 200px;
+    height: 200px;
+    filter: drop-shadow(0 0 15px rgba(255, 42, 122, 0.4));
+}
+
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.05);
+    stroke-width: 2;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke: url(#gradientColors);
+    transition: stroke-dasharray 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.percentage {
+    fill: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 0.5em;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+/* Elegant Metric Grids */
+.report-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.metric-box {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+[data-theme="light"] .metric-box { background: rgba(255,255,255,0.6); }
+
+.metric-box:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow-elegant);
+    border-color: rgba(189, 0, 255, 0.3);
+}
+
+.metric-box h4 {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.metric-box p {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.summary-box {
+    margin-top: 20px;
+    background: linear-gradient(135deg, rgba(255, 42, 122, 0.1), rgba(189, 0, 255, 0.1));
+    border: 1px solid rgba(255, 42, 122, 0.2);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.share-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* ==========================================================================
+   8. HISTORY TABLES & ADMIN CARDS
+   ========================================================================== */
+.table-container {
+    overflow-x: auto;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.15);
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    font-family: var(--font-heading);
+    color: #ff2a7a;
+    font-size: 13px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+td {
+    padding: 20px;
+    border-bottom: 1px solid var(--glass-border);
+    font-size: 14px;
+}
+
+tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+/* Admin Grid Stats */
+.admin-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.chart-container {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--box-shadow-elegant);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media(max-width: 768px) {
+    .input-grid, .report-grid, .admin-grid, .chart-row, .share-toolbar {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+    .main-container {
+        padding: 30px 20px;
+        margin: 20px;
+        width: auto;
+    }
+    .hero-section h1 { font-size: 32px; }
+    .navbar { flex-direction: column; gap: 15px; border-radius: 20px; }
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: auto;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.2);
+}
+/* ==========================================================================
+   10. AUTHENTICATION UI
+   ========================================================================== */
+.auth-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.auth-box {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: var(--box-shadow-elegant);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+[data-theme="light"] .auth-box { background: rgba(255, 255, 255, 0.6); }
+
+.hidden {
+    display: none;
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+.switch-form {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.switch-form span {
+    color: #ff2a7a;
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.switch-form span:hover { color: #bd00ff; }

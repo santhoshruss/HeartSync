@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartSync – Premium Compatibility Matrix</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="page-loader">
+        <div class="heart-loader">💖</div>
+    </div>
+
+    <div class="particles-container">
+        <div class="particle" style="left: 10%; animation-duration: 8s; font-size: 20px;">✨</div>
+        <div class="particle" style="left: 30%; animation-duration: 12s; font-size: 15px;">❤️</div>
+        <div class="particle" style="left: 60%; animation-duration: 10s; font-size: 25px;">💕</div>
+        <div class="particle" style="left: 85%; animation-duration: 14s; font-size: 18px;">✨</div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <a href="/">✨ HeartSync</a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Analyzer</a>
+            <a href="/history">History</a>
+            <a href="/admin">Dashboard</a>
+            <a href="/logout" style="color: #ff2a7a; font-weight: 600;">Logout</a>
+            <button id="themeToggle" class="theme-toggle-btn">🌓</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <section class="hero-section">
+            <h1>Discover Your Cosmic Bond</h1>
+            <p>Experience a sophisticated fusion of traditional FLAMES mapping, Astrological Element Alignment, and Pythagorean Life Path Numerology.</p>
+        </section>
+
+        <form id="syncForm">
+            <div class="input-grid">
+                <div class="profile-card">
+                    <h3>👩‍🚀 First Partner</h3>
+                    <div class="form-group">
+                        <label>Given Name</label>
+                        <input type="text" id="name1" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob1" required>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <h3>👨‍🚀 Second Partner</h3>
+                    <div class="form-group">
+                        <label>Given Name</label>
+                        <input type="text" id="name2" required placeholder="Enter full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth</label>
+                        <input type="date" id="dob2" required>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="actions-wrapper">
+                <button type="submit" class="btn btn-primary">💖 Analyze Compatibility Matrix</button>
+                <button type="button" class="btn btn-secondary" onclick="clearForm()">Reset Parameters</button>
+            </div>
+        </form>
+
+        <div id="reportCard" class="report-card" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 10px; font-family: var(--font-heading);">Synchronized Relationship Profile</h2>
+            
+            <div class="circle-progress-wrapper">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <defs>
+                        <linearGradient id="gradientColors" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff2a7a" />
+                            <stop offset="100%" stop-color="#bd00ff" />
+                        </linearGradient>
+                    </defs>
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage" id="res_percent">0%</text>
+                </svg>
+            </div>
+
+            <div class="report-grid">
+                <div class="metric-box">
+                    <h4>🔥 FLAMES Trajectory</h4>
+                    <p id="res_flames">-</p>
+                </div>
+                <div class="metric-box">
+                    <h4>✨ Zodiac Alignment</h4>
+                    <p id="res_zodiac">-</p>
+                </div>
+                <div class="metric-box" style="grid-column: span 2;">
+                    <h4>🔢 Numerology Path</h4>
+                    <p id="res_num">-</p>
+                </div>
+            </div>
+
+            <div class="summary-box">
+                <h4 style="margin-bottom: 10px; font-size: 12px; color: #ff2a7a; text-transform: uppercase;">Diagnostic Narrative</h4>
+                <p id="res_summary"></p>
+            </div>
+
+            <div class="share-toolbar">
+                <button class="btn btn-secondary" onclick="copyResult()">📋 Copy Matrix</button>
+                <button class="btn btn-secondary" onclick="shareResult()">🚀 Share Result</button>
+                <button id="downloadPdfBtn" class="btn btn-primary" style="display:none;">📄 Download Official PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        Crafted with <span style="color: #ff2a7a;">❤️</span> by HeartSync Intelligence © 2026
+    </footer>
+
+    <script>
+        // Removes the loading screen smoothly
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 600);
+        });
+    </script>
+    <script src="/static/confetti.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Command Center - HeartSync</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container"><a href="/">✨ HeartSync</a></div>
+       <div class="nav-links">
+            <a href="/">Analyzer</a>
+            <a href="/history">History</a>
+            <a href="/admin">Dashboard</a>
+            <a href="/logout" style="color: #ff2a7a; font-weight: 600;">Logout</a>
+            <button id="themeToggle" class="theme-toggle-btn">🌓</button>
+        </div>
+    </nav>
+
+    <div class="main-container" style="max-width: 1100px;">
+        <section class="hero-section" style="margin-bottom: 35px; text-align: left;">
+            <h1 style="font-size: 32px;">System Analytics Engine</h1>
+            <p>Real-time infrastructure tracking and metric visualization parameters.</p>
+        </section>
+<div class="admin-grid">
+            <div class="metric-box" style="border-top: 4px solid #ff2a7a;">
+                <h4>Total Computations</h4>
+                <p style="font-size: 38px; -webkit-text-fill-color: #ff2a7a;">{{ metrics.total }}</p>
+            </div>
+            <div class="metric-box" style="border-top: 4px solid #bd00ff;">
+                <h4>Average Resonance</h4>
+                <p style="font-size: 38px; -webkit-text-fill-color: #bd00ff;">{{ metrics.avg_comp }}%</p>
+            </div>
+            <div class="metric-box" style="border-top: 4px solid #00f2fe;">
+                <h4>Dominant FLAMES Path</h4>
+                <p style="font-size: 28px; -webkit-text-fill-color: #00f2fe;">{{ metrics.top_flames }}</p>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-container">
+                <h3 style="font-size: 14px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 20px;">FLAMES Vector Distribution</h3>
+                <canvas id="flamesPieChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 style="font-size: 14px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 20px;">Compatibility Score Traces</h3>
+                <canvas id="scoresBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pass data cleanly to JS -->
+    <script>
+        window.chartLabels = {{ chart_data.labels|tojson }};
+        window.chartCounts = {{ chart_data.counts|tojson }};
+        window.chartScores = {{ chart_data.scores|tojson }};
+    </script>
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to HeartSync</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="page-loader"><div class="heart-loader">💖</div></div>
+
+    <div class="particles-container">
+        <div class="particle" style="left: 10%; animation-duration: 8s;">✨</div>
+        <div class="particle" style="left: 80%; animation-duration: 12s; font-size: 24px;">❤️</div>
+        <div class="particle" style="left: 40%; animation-duration: 10s;">💕</div>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-box" id="login-box">
+            <div class="logo-container" style="justify-content: center; margin-bottom: 20px;">
+                <a href="#" style="font-size: 32px;">✨ HeartSync</a>
+            </div>
+            <h2 style="text-align: center; font-family: var(--font-heading);">Welcome Back</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px; font-size: 14px;">Enter your cosmic credentials to continue.</p>
+            
+            {% if error %}
+            <div style="background: rgba(255, 42, 122, 0.2); border: 1px solid #ff2a7a; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 20px; color: #ff2a7a; font-size: 14px;">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="you@universe.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Sign In</button>
+            </form>
+            
+            <div class="switch-form">
+                Don't have a profile? <span onclick="toggleForms()">Create one now</span>
+            </div>
+        </div>
+
+        <div class="auth-box hidden" id="register-box">
+            <div class="logo-container" style="justify-content: center; margin-bottom: 20px;">
+                <a href="#" style="font-size: 32px;">✨ HeartSync</a>
+            </div>
+            <h2 style="text-align: center; font-family: var(--font-heading);">Join the Matrix</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 30px; font-size: 14px;">Set up your profile to find your perfect alignment.</p>
+            
+            <form method="POST" action="/register">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="full_name" required placeholder="Your given name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="you@universe.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" required placeholder="Create a strong password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Create Account</button>
+            </form>
+            
+            <div class="switch-form">
+                Already aligned? <span onclick="toggleForms()">Sign in here</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('page-loader').style.display = 'none', 600);
+        });
+
+        function toggleForms() {
+            const loginBox = document.getElementById('login-box');
+            const registerBox = document.getElementById('register-box');
+            if (loginBox.classList.contains('hidden')) {
+                loginBox.classList.remove('hidden');
+                registerBox.classList.add('hidden');
+            } else {
+                loginBox.classList.add('hidden');
+                registerBox.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
